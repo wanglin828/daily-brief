@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build-id" content="20261222120140">
+<meta name="build-id" content="20261222125749">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <title>每日简报 · 2026-12-22</title>
 <script>
@@ -106,6 +106,43 @@
 
   .card.stock { border-color: #bfe3d3; }
   .card.stock h2 { border-left-color: #059669; color: #065f46; }
+  .badge.n { background: #7c3aed; }
+  .night-hold { margin-bottom: 30px; }
+  .night-hold .card { border-color: #ddd0f7; }
+  .night-hold .card h2 { border-left-color: #7c3aed; color: #5b21b6; }
+  .nh-alert { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 15px; line-height: 1.75; }
+  .nh-good { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .nh-none { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+  .nh-old { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+  .nh-meta { color: var(--muted); font-size: 13px; margin: 8px 0 4px; }
+  .nh-funnel { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.8; }
+  .nh-list { margin-top: 10px; }
+  .nh-pick { border: 1px solid #ddd0f7; background: #faf8ff; border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; }
+  .nh-pick-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .nh-pick-head h3 { font-size: 18px; margin: 0; line-height: 1.4; }
+  .nh-rank { color: #7c3aed; font-weight: 800; font-size: 15px; }
+  .nh-code { color: var(--muted); font-size: 13px; }
+  .nh-score { margin-left: auto; color: #5b21b6; font-weight: 700; font-size: 13px; }
+  .nh-metrics { margin: 8px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .nh-metrics span { background: #ede9fe; color: #4c1d95; padding: 2px 8px; border-radius: 999px; font-size: 12.5px; line-height: 1.7; }
+  .nh-line { margin: 5px 0; font-size: 13.5px; line-height: 1.8; color: #374151; }
+  .nh-exec { margin-top: 8px; padding: 9px 11px; background: #eef2ff; border-radius: 8px; color: #312e81; font-size: 13.5px; line-height: 1.75; }
+  .nh-empty { margin: 10px 0; padding: 13px 14px; border: 1px dashed #fdba74; border-radius: 10px; color: #9a3412; background: #fffaf5; font-weight: 600; }
+  .nh-near-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .nh-subtitle { font-size: 14px; color: #9a3412; margin: 0 0 9px; }
+  .nh-pick.nh-near { background: #fffaf5; border-color: #fed7aa; }
+  .nh-near .nh-rank, .nh-near .nh-score { color: #9a3412; }
+  .nh-near .nh-metrics span { background: #ffedd5; color: #7c2d12; }
+  .nh-miss { margin: 5px 0 0; font-size: 13px; line-height: 1.75; color: #9a3412; }
+  .nh-footnote { margin: 13px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+  .nh-method .nh-core { margin: 0 0 12px; padding: 10px 12px; background: #fff7ed; border-left: 3px solid #f59e0b; border-radius: 8px; font-size: 14.5px; line-height: 1.8; }
+  ol.nh-rules { list-style: none; counter-reset: nhr; padding: 0; margin: 0 0 12px; }
+  ol.nh-rules li { position: relative; padding: 0 0 11px 30px; counter-increment: nhr; }
+  ol.nh-rules li::before { content: counter(nhr); position: absolute; left: 0; top: 2px; width: 21px; height: 21px; line-height: 21px; border-radius: 50%; text-align: center; background: #ede9fe; color: #6d28d9; font-weight: 700; font-size: 12px; }
+  .nh-rule-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; font-weight: 700; font-size: 14.5px; }
+  .nh-rule-head code { font-family: inherit; font-weight: 500; font-size: 12px; padding: 2px 7px; color: #5b21b6; background: #f5f3ff; border-radius: 6px; line-height: 1.65; }
+  ol.nh-rules p { margin: 3px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.75; }
+  .nh-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
   .note .line { font-size: 14px; color: var(--muted); line-height: 1.75; }
   .foot { color: #9ca3af; font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
 
@@ -124,6 +161,22 @@
     .card.stock { border-color: #1f3d33; }
     .card.stock h2 { color: #6ee7b7; }
     .charts img { background: #161a21; border-color: #252b36; }
+    .night-hold .card { border-color: #3b2d57; }
+    .night-hold .card h2 { color: #c4b5fd; }
+    .nh-alert.nh-good { background: #10281d; color: #86efac; border-color: #1e4d36; }
+    .nh-alert.nh-none { background: #2a1c11; color: #f0a06a; border-color: #4a2d16; }
+    .nh-alert.nh-old { background: #20172e; color: #c4b5fd; border-color: #3b2d57; }
+    .nh-pick { background: #1b1826; border-color: #3b2d57; }
+    .nh-near { background: #211a17; border-color: #4a2d16; }
+    .nh-metrics span { background: #2a2140; color: #ddd6fe; }
+    .nh-near .nh-metrics span { background: #3a2718; color: #fed7aa; }
+    .nh-line { color: #d1d5db; }
+    .nh-exec { background: #1f2340; color: #c7d2fe; }
+    .nh-empty { background: #241b14; color: #fdba74; border-color: #6b3f1c; }
+    .nh-footnote, .nh-subtitle, .nh-miss, .nh-near .nh-rank, .nh-near .nh-score { color: #fdba74; }
+    .nh-method .nh-core { background: #241b14; color: #fde68a; }
+    .nh-rule-head code { background: #2a2140; color: #c4b5fd; }
+    ol.nh-rules p { color: #cbd5e1; }
   }
   @media (max-width: 420px) {
     header h1 { font-size: 21px; }
@@ -137,7 +190,7 @@
 <div class="wrap">
   <header>
     <h1>每日简报 · 2026-12-22</h1>
-    <div class="meta">最后更新：2026/12/22 20:01:40 · 每天 08:00 / 20:00 各更新一次</div>
+    <div class="meta">最后更新：2026/12/22 20:57:49 · 每天 08:00 / 14:30（战法）/ 20:00 更新</div>
   </header>
   <div class="block">
   <div class="ribbon"><span class="badge m">盘前</span><span class="when">08:00 更新</span></div>
@@ -240,6 +293,39 @@
       <a class="src" href="https://tv.cctv.cn/2026/12/22/VIDEODMHssTkYE1oxVv7S5L4261222.shtml" target="_blank" rel="noreferrer">原文 →</a>
     </li></ol></section><section class="card"><h2>今日术语</h2><p class="line">给新手的一句话</p><p class="line">封板率：涨停家数 ÷（涨停 + 炸板）。53% 说明一半涨停都没封住，情绪差</p><p class="line">量能倍数：今天成交量 ÷ 前 5 日均量。1.06 倍＝略微放量，配合下跌就是坏信号</p><p class="line">T+1：今天买的股票，下一个交易日才能卖。所以当天买错跑不掉</p><p class="line">实现收益：卖出之后才真正落袋的盈亏。今天清仓永茂泰，落袋 +16399 元（+3.29%）</p></section><section class="quote"><h2>今日一句</h2><p>昨天还在说"AI 主线回来了"，今天就变成了"放量下跌"——情绪退潮，就是这么快。</p></section><section class="card"><h2>明日操作清单</h2><p class="line">2026-12-23（100 万模拟盘）</p><p class="line">账户：现金 101.64 万｜持仓 0 只（总仓位 0%）｜总资产 101.64 万</p><p class="line">① 明日买入（0 只）</p><p class="line">结论：空仓，不买。</p><p class="line">理由：情绪明确退潮（涨停 32 家、封板率 53%、炸板 28 家），放量下跌、超 4400 股下跌，</p><p class="line">美国芯片出口管制法案通过，外部风险未落地；此时抄底等于接飞刀。</p><p class="line">买入时段判断：明日不买；若出现修复信号（涨停回到 50 家以上、封板率回到 65% 以上、</p><p class="line">上证收复 3617），再按尾盘 14:45–14:55 确认后小仓试，不做早盘。</p><p class="line">② 持仓处理</p><p class="line">无持仓，无需处理。</p><p class="line">（今日已全部卖出永茂泰 36600 股，实现收益 +16399.36 元，收益率 +3.29%；</p><p class="line">账户总资产 101.64 万，较初始 100 万 +1.64%）</p><p class="line">③ 明日检查</p><p class="line">· 无持仓，无止损/目标触发；</p><p class="line">· T+1 提醒：空仓状态下明天可随时建仓；</p><p class="line">· 精测电子跌破 118.66（MA20）则彻底转弱，只观察不操作。</p><p class="line">纪律：单只 ≤20 万、合计 ≤40 万；不补仓；连续 2 次止损停手 1 周</p><p class="line">（模拟盘操作参考，不构成投资建议）</p></section><section class="card note"><h2>说明</h2><p class="line">数据：腾讯行情（前复权，截至 2026-12-22 收盘）、美国国会、国家发改委、新华社等公开信息。</p><p class="line">图表由 _tools\make_kline.py 生成。本文件为 12-22 收盘版。</p><p class="line">自选股、观察池、情绪线为技术面与短线观察，不构成投资建议；股市有风险，决策请自担。</p></section>
 </div>
+  <section class="night-hold" id="night-hold">
+  <div class="ribbon"><span class="badge n">战法</span><span class="when">盘后复盘</span></div>
+  <div class="card nh-result">
+    <h2>一夜持股战法 · 每日最多3只</h2>
+    <div class="nh-alert nh-old"><b>盘后复盘，不是14:30实时买点。</b>本次按收盘快照复盘：严格合格 0 只。下一交易日14:30将自动生成可执行的实时清单。</div>
+    <p class="nh-meta">扫描：2026-12-22 15:00（盘后复盘（按收盘快照））｜上证指数 3603.06（-0.58%）｜2026-12-22 20:55:38</p>
+    <p class="nh-funnel">筛选漏斗：全市场 5569 只 → 沪深主板可交易且涨幅3%～5%：54 → 量比≥1：52 → 换手5%～10%：8 → 流通市值50亿～200亿：4 → 八步全过：0</p>
+    <p class="nh-empty">严格合格 0 只，今日不推荐、不硬凑。</p>
+    <div class="nh-near-wrap"><h3 class="nh-subtitle">未全部达标 · 仅供观察（不是推荐）</h3><article class="nh-pick nh-near">
+  <div class="nh-pick-head"><span class="nh-rank">#1</span><h3>百利电气</h3><span class="nh-code">600468</span><span class="nh-score">48.33 分</span></div>
+  <p class="nh-metrics"><span>现价 5.99</span><span>涨幅 +3.45%</span><span>量比 1.75</span><span>换手 7.36%</span><span>流通 65.16 亿</span><span>电网设备</span></p>
+  
+  <p class="nh-miss"><b>未达标：</b>成交量形态未达温和阶梯式放量；均线未形成多头向上发散或前高压力较大；未出现14:30前后创新高后回踩均价线企稳</p>
+</article><article class="nh-pick nh-near">
+  <div class="nh-pick-head"><span class="nh-rank">#2</span><h3>宇顺电子</h3><span class="nh-code">002289</span><span class="nh-score">41.42 分</span></div>
+  <p class="nh-metrics"><span>现价 24.04</span><span>涨幅 +3.71%</span><span>量比 4.92</span><span>换手 5.75%</span><span>流通 65.97 亿</span><span>通信服务</span></p>
+  
+  <p class="nh-miss"><b>未达标：</b>成交量形态未达温和阶梯式放量；均线未形成多头向上发散或前高压力较大；未出现14:30前后创新高后回踩均价线企稳</p>
+</article><article class="nh-pick nh-near">
+  <div class="nh-pick-head"><span class="nh-rank">#3</span><h3>中稀有色</h3><span class="nh-code">600259</span><span class="nh-score">46.49 分</span></div>
+  <p class="nh-metrics"><span>现价 58.71</span><span>涨幅 +4.11%</span><span>量比 2.28</span><span>换手 6.47%</span><span>流通 197.52 亿</span><span>小金属</span></p>
+  
+  <p class="nh-miss"><b>未达标：</b>成交量形态未达温和阶梯式放量；均线未形成多头向上发散或前高压力较大；分时未稳定站在均价线上方或未跑赢上证；未出现14:30前后创新高后回踩均价线企稳</p>
+</article></div>
+    <p class="nh-footnote">战法只是一套高风险隔夜短线规则；账户仓位纪律仍优先：单只≤20万元、合计≤40万元、不补仓、不加杠杆。仅供参考，不构成投资建议。</p>
+  </div>
+  <div class="card nh-method">
+    <h2>视频方法原意与程序量化口径</h2>
+    <p class="nh-core">核心纪律：不管盈利还是小幅亏损，第二天早盘尽量择机离场；千万不要恋战，不要贪心拿长线。</p>
+    <ol class="nh-rules"><li><div class="nh-rule-head"><span>1. 筛选涨幅</span><code>仅沪深主板；当日涨幅 3%～5%</code></div><p>下午14:30左右看涨幅榜，只挑主板个股，涨幅卡在3%到5%之间；极端行情可略微放宽，但不超过5%。</p></li><li><div class="nh-rule-head"><span>2. 筛选量比</span><code>量比 ≥ 1.0</code></div><p>把自选股按量比排序，删掉量比低于1的标的。</p></li><li><div class="nh-rule-head"><span>3. 筛选换手率</span><code>换手率 5%～10%</code></div><p>删掉换手率低于5%、高于10%的股票。</p></li><li><div class="nh-rule-head"><span>4. 筛选流通市值</span><code>流通市值 50亿～200亿元</code></div><p>只留流通市值50亿到200亿的股票。</p></li><li><div class="nh-rule-head"><span>5. 筛选成交量</span><code>前5个交易日量能：最大/最小≤2.2，后两日均量≥前两日均量×1.10，4次变化至少2次放量</code></div><p>只保留成交量温和放量、阶梯式抬升、持续放大的个股；忽大忽小、杂乱无章的直接淘汰。</p></li><li><div class="nh-rule-head"><span>6. 看K线和均线形态</span><code>MA5&gt;MA10&gt;MA20，三条均线都高于3个交易日前，均线间距扩大，现价≥前60日高点×0.97</code></div><p>优选均线多头向上发散的形态，走势顺畅、上方压力小；长期站在重要均线下方的直接不看。</p></li><li><div class="nh-rule-head"><span>7. 筛选分时图</span><code>10:00后至少80%的分钟收在均价线上方（允许-0.3%误差），最差别低于均价线0.5%，现价≥均价且强于上证指数</code></div><p>全程股价稳定运行在分时均价线上方，整体走势强于大盘。</p></li><li><div class="nh-rule-head"><span>8. 找准尾盘入场时机</span><code>13:30后创日内高点；随后最低价回到均价线上方0%～1%以内且未有效跌破；现价高于均价0%～2%</code></div><p>下午两点半前后，个股创出日内新高后回踩分时均价线，并且稳稳撑住不跌破。</p></li></ol>
+    <p class="nh-note">视频只给方法方向，没有给出“温和放量/向上发散/回踩”等词的数值门槛。程序采用上述固定的量化口径（参数已公开），属于对方法的规则化复现，并非原作者或原视频的实盘业绩证明。未做收益保证。</p>
+  </div>
+</section>
   <div class="foot">数据来源：腾讯行情、国家统计局、新华社等 · 仅供参考，不构成投资建议</div>
 </div>
 </body>
