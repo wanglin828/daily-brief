@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build-id" content="20261225063016">
+<meta name="build-id" content="20261225071606">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <title>每日简报 · 2026-12-25</title>
 <script>
   // GitHub Pages 给 HTML 设了 10 分钟 CDN 缓存（max-age=600）。
-  // 这里在页面加载时跳到带唯一参数的地址，绕开缓存，保证每次都拿到最新内容。
+  // 这里在每次新会话/旧链接加载时换成唯一参数，同时保留 #night-hold 等锚点；
+  // sessionStorage 只用于避免新参数造成无限刷新。
   (function () {
     try {
-      if (location.search.indexOf("v=") === -1) {
-        location.replace(location.pathname + "?v=" + Date.now());
+      var u = new URL(location.href);
+      var key = "dsh-daily-brief-v";
+      var seen = null;
+      var storageOk = false;
+      try { seen = sessionStorage.getItem(key); storageOk = true; } catch (e) {}
+      var current = u.searchParams.get("v");
+      if (!current || (storageOk && current !== seen)) {
+        var stamp = String(Date.now());
+        u.searchParams.set("v", stamp);
+        try { sessionStorage.setItem(key, stamp); } catch (e) { storageOk = false; }
+        if (!current || storageOk) location.replace(u.toString());
       }
     } catch (e) {}
   })();
@@ -190,7 +200,7 @@
 <div class="wrap">
   <header>
     <h1>每日简报 · 2026-12-25</h1>
-    <div class="meta">最后更新：2026/12/25 14:30:16 · 每天 08:00 / 14:30（战法）/ 20:00 更新</div>
+    <div class="meta">最后更新：2026/12/25 15:16:06 · 每天 08:00 / 14:30（战法）/ 20:00 更新</div>
   </header>
   <div class="block">
   <div class="ribbon"><span class="badge m">盘前</span><span class="when">08:00 更新</span></div>
