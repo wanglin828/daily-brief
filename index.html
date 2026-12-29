@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build-id" content="20261229102745">
+<meta name="build-id" content="20261229104300">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <title>每日简报 · 2026-12-29</title>
+<script>document.documentElement.classList.add('js');</script>
 <script>
   // GitHub Pages 给 HTML 设了 10 分钟 CDN 缓存（max-age=600）。
   // 这里在每次新会话/旧链接加载时换成唯一参数，同时保留 #night-hold 等锚点；
@@ -30,190 +31,551 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f5f6f8; --card: #ffffff; --text: #16181d; --muted: #6b7280;
-    --line: #e5e7eb; --accent: #2563eb; --soft: #eef4ff;
-    --e-accent: #ea580c; --e-soft: #fff3e9;
+    --bg: #f3f1ec;
+    --bg-soft: #ebe6dc;
+    --surface: #ffffff;
+    --surface-2: #faf8f4;
+    --text: #1a2330;
+    --muted: #6c7686;
+    --muted-2: #8c95a3;
+    --line: #e8e3da;
+    --line-2: #d8d1c4;
+    --blue: #1d4ed8;
+    --blue-soft: #edf4ff;
+    --teal: #0f766e;
+    --teal-soft: #e9f8f5;
+    --orange: #c2410c;
+    --orange-soft: #fff3e8;
+    --violet: #6d28d9;
+    --violet-soft: #f4f0ff;
+    --gold: #98640f;
+    --gold-soft: #fff8e8;
+    --up: #d92626;
+    --down: #0f9960;
+    --flat: #64748b;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px rgba(16, 24, 40, .06);
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .05);
+    --radius: 18px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    font-size: 16px; line-height: 1.8;
-    -webkit-text-size-adjust: 100%;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
-
-  header { padding: 4px 2px 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-  header h1 { font-size: 23px; line-height: 1.35; margin: 0 0 6px; letter-spacing: .2px; }
-  header .meta { color: var(--muted); font-size: 13px; }
-
-  .block { margin-bottom: 30px; }
-  .ribbon { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
-  .badge {
-    font-size: 13px; font-weight: 700; color: #fff; padding: 3px 12px;
-    border-radius: 999px; letter-spacing: .5px;
-  }
-  .badge.m { background: var(--accent); }
-  .badge.m.mid { background: #0d9488; }
-  .badge.e { background: var(--e-accent); }
-  .when { font-size: 13px; color: var(--muted); }
-
-  .summary {
-    margin: 0 0 14px; padding: 15px 17px;
-    background: var(--soft); border-left: 4px solid var(--accent); border-radius: 10px;
-    font-size: 17px; font-weight: 600; line-height: 1.75;
-  }
-  .summary-e { background: var(--e-soft); border-left-color: var(--e-accent); }
-  .block.midday .summary { background: #ecfeff; border-left-color: #0d9488; }
-  .block.midday .card h2 { border-left-color: #0d9488; color: #115e59; }
-
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 18px 18px 14px; margin: 0 0 14px;
-  }
-  .block.evening .card h2 { border-left-color: var(--e-accent); }
-  .card h2 {
-    font-size: 18px; margin: 0 0 12px; padding-left: 10px;
-    border-left: 4px solid var(--accent); line-height: 1.4;
-  }
-  .card .line { margin: 0 0 6px; font-size: 16px; line-height: 1.85; white-space: pre-wrap; word-break: break-word; }
-  .card .line:last-child { margin-bottom: 0; }
-  .card.pending { border-style: dashed; }
-  .card.pending .line { color: var(--muted); font-size: 15px; }
-
-  ol.news { list-style: none; margin: 0; padding: 0; counter-reset: n; }
-  ol.news li { position: relative; padding: 0 0 16px 30px; margin: 0; }
-  ol.news li:last-child { padding-bottom: 0; }
-  ol.news li::before {
-    counter-increment: n; content: counter(n);
-    position: absolute; left: 0; top: 3px;
-    width: 21px; height: 21px; line-height: 21px; text-align: center;
-    background: var(--soft); color: var(--accent);
-    border-radius: 6px; font-size: 12px; font-weight: 700;
-  }
-  .block.evening ol.news li::before { background: var(--e-soft); color: var(--e-accent); }
-  .fact { margin: 0 0 6px; font-size: 16.5px; line-height: 1.75; font-weight: 500; }
-  .src {
-    display: inline-block; font-size: 13.5px; color: var(--accent);
-    text-decoration: none; background: var(--soft);
-    padding: 4px 12px; border-radius: 999px; line-height: 1.4;
-  }
-  .block.evening .src { color: var(--e-accent); background: var(--e-soft); }
-  .src.none { color: var(--muted); background: transparent; padding-left: 0; }
-
-  .quote {
-    margin: 0 0 14px; padding: 16px 18px;
-    background: linear-gradient(180deg, #fff9ec, #fffdf7);
-    border: 1px solid #f2e2bd; border-radius: 14px;
-  }
-  .quote h2 { font-size: 15px; margin: 0 0 8px; color: #a16207; border: 0; padding: 0; }
-  .quote p { margin: 0; font-size: 16.5px; line-height: 1.8; font-weight: 600; }
-
-  .charts figure { margin: 0 0 18px; }
-  .charts figure:last-child { margin-bottom: 0; }
-  .charts img {
-    width: 100%; height: auto; display: block;
-    border: 1px solid var(--line); border-radius: 10px; background: #fff;
-  }
-  .charts figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
-
-  .card.stock { border-color: #bfe3d3; }
-  .card.stock h2 { border-left-color: #059669; color: #065f46; }
-  .badge.n { background: #7c3aed; }
-  .night-hold { margin-bottom: 30px; }
-  .night-hold .card { border-color: #ddd0f7; }
-  .night-hold .card h2 { border-left-color: #7c3aed; color: #5b21b6; }
-  .nh-alert { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 15px; line-height: 1.75; }
-  .nh-good { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
-  .nh-none { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-  .nh-old { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
-  .nh-meta { color: var(--muted); font-size: 13px; margin: 8px 0 4px; }
-  .nh-funnel { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.8; }
-  .nh-list { margin-top: 10px; }
-  .nh-pick { border: 1px solid #ddd0f7; background: #faf8ff; border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; }
-  .nh-pick-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-  .nh-pick-head h3 { font-size: 18px; margin: 0; line-height: 1.4; }
-  .nh-rank { color: #7c3aed; font-weight: 800; font-size: 15px; }
-  .nh-code { color: var(--muted); font-size: 13px; }
-  .nh-score { margin-left: auto; color: #5b21b6; font-weight: 700; font-size: 13px; }
-  .nh-metrics { margin: 8px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .nh-metrics span { background: #ede9fe; color: #4c1d95; padding: 2px 8px; border-radius: 999px; font-size: 12.5px; line-height: 1.7; }
-  .nh-line { margin: 5px 0; font-size: 13.5px; line-height: 1.8; color: #374151; }
-  .nh-exec { margin-top: 8px; padding: 9px 11px; background: #eef2ff; border-radius: 8px; color: #312e81; font-size: 13.5px; line-height: 1.75; }
-  .nh-empty { margin: 10px 0; padding: 13px 14px; border: 1px dashed #fdba74; border-radius: 10px; color: #9a3412; background: #fffaf5; font-weight: 600; }
-  .nh-near-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .nh-subtitle { font-size: 14px; color: #9a3412; margin: 0 0 9px; }
-  .nh-pick.nh-near { background: #fffaf5; border-color: #fed7aa; }
-  .nh-near .nh-rank, .nh-near .nh-score { color: #9a3412; }
-  .nh-near .nh-metrics span { background: #ffedd5; color: #7c2d12; }
-  .nh-miss { margin: 5px 0 0; font-size: 13px; line-height: 1.75; color: #9a3412; }
-  .nh-footnote { margin: 13px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.75; }
-  .nh-method .nh-core { margin: 0 0 12px; padding: 10px 12px; background: #fff7ed; border-left: 3px solid #f59e0b; border-radius: 8px; font-size: 14.5px; line-height: 1.8; }
-  ol.nh-rules { list-style: none; counter-reset: nhr; padding: 0; margin: 0 0 12px; }
-  ol.nh-rules li { position: relative; padding: 0 0 11px 30px; counter-increment: nhr; }
-  ol.nh-rules li::before { content: counter(nhr); position: absolute; left: 0; top: 2px; width: 21px; height: 21px; line-height: 21px; border-radius: 50%; text-align: center; background: #ede9fe; color: #6d28d9; font-weight: 700; font-size: 12px; }
-  .nh-rule-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 8px; font-weight: 700; font-size: 14.5px; }
-  .nh-rule-head code { font-family: inherit; font-weight: 500; font-size: 12px; padding: 2px 7px; color: #5b21b6; background: #f5f3ff; border-radius: 6px; line-height: 1.65; }
-  ol.nh-rules p { margin: 3px 0 0; font-size: 13.5px; color: #4b5563; line-height: 1.75; }
-  .nh-note { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
-  .note .line { font-size: 14px; color: var(--muted); line-height: 1.75; }
-  .foot { color: #9ca3af; font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
-
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:#0f1115; --card:#161a21; --text:#e8eaed; --muted:#9aa4b2; --line:#252b36;
-      --soft:#1b2432; --e-soft:#2a1c11;
+      --bg: #0c1016;
+      --bg-soft: #080b10;
+      --surface: #151b24;
+      --surface-2: #1a212c;
+      --text: #e8edf4;
+      --muted: #9aa6b6;
+      --muted-2: #7f8a99;
+      --line: #26303d;
+      --line-2: #354153;
+      --blue: #8ab4ff;
+      --blue-soft: #17243b;
+      --teal: #5eead4;
+      --teal-soft: #122a2a;
+      --orange: #fdba74;
+      --orange-soft: #2c1d12;
+      --violet: #c4b5fd;
+      --violet-soft: #231a38;
+      --gold: #f3c677;
+      --gold-soft: #2a2114;
+      --up: #ff7b7b;
+      --down: #4ade80;
+      --flat: #94a3b8;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .25);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
     }
-    .summary { background: #17212f; }
-    .summary-e { background: #2a1c11; }
-    .block.midday .summary { background: #122b29; border-left-color: #2dd4bf; }
-    .block.midday .card h2 { border-left-color: #2dd4bf; color: #99f6e4; }
-    ol.news li::before { background: #1b2432; color: #7aa7ff; }
-    .src { color: #7aa7ff; background: #1b2432; }
-    .block.evening .src { color: #f0a06a; background: #2a1c11; }
-    .quote { background: #1d1a12; border-color: #3b3220; }
-    .quote h2 { color: #d4a72c; }
-    .card.stock { border-color: #1f3d33; }
-    .card.stock h2 { color: #6ee7b7; }
-    .charts img { background: #161a21; border-color: #252b36; }
-    .night-hold .card { border-color: #3b2d57; }
-    .night-hold .card h2 { color: #c4b5fd; }
-    .nh-alert.nh-good { background: #10281d; color: #86efac; border-color: #1e4d36; }
-    .nh-alert.nh-none { background: #2a1c11; color: #f0a06a; border-color: #4a2d16; }
-    .nh-alert.nh-old { background: #20172e; color: #c4b5fd; border-color: #3b2d57; }
-    .nh-pick { background: #1b1826; border-color: #3b2d57; }
-    .nh-near { background: #211a17; border-color: #4a2d16; }
-    .nh-metrics span { background: #2a2140; color: #ddd6fe; }
-    .nh-near .nh-metrics span { background: #3a2718; color: #fed7aa; }
-    .nh-line { color: #d1d5db; }
-    .nh-exec { background: #1f2340; color: #c7d2fe; }
-    .nh-empty { background: #241b14; color: #fdba74; border-color: #6b3f1c; }
-    .nh-footnote, .nh-subtitle, .nh-miss, .nh-near .nh-rank, .nh-near .nh-score { color: #fdba74; }
-    .nh-method .nh-core { background: #241b14; color: #fde68a; }
-    .nh-rule-head code { background: #2a2140; color: #c4b5fd; }
-    ol.nh-rules p { color: #cbd5e1; }
   }
-  @media (max-width: 420px) {
-    header h1 { font-size: 21px; }
-    .summary { font-size: 16.5px; padding: 14px 15px; }
-    .card { padding: 16px 15px 12px; }
-    .fact { font-size: 16px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-soft) 0, var(--bg) 420px);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; }
+  .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--flat); }
+
+  /* ── 顶部栏 ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 18px rgba(16, 24, 40, .05);
+  }
+  .topbar-inner { padding-top: 11px; padding-bottom: 9px; }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px; flex: 0 0 34px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0f2742, #1d4569 64%, #b98b45 150%);
+    color: #fff8e8; font-weight: 800; font-size: 17px;
+    box-shadow: 0 4px 12px rgba(15, 39, 66, .22);
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+  }
+  .brand-text { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+  .brand-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .top-meta { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--down); box-shadow: 0 0 0 3px color-mix(in srgb, var(--down) 18%, transparent); }
+  .hide-sm { display: inline; }
+  .tabs { display: flex; gap: 5px; margin-top: 9px; padding-bottom: 1px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; border: 0; background: transparent; color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+    transition: background .18s ease, color .18s ease;
+  }
+  .tab:hover { color: var(--text); background: var(--surface-2); }
+  .tab.is-active { background: var(--text); color: var(--surface); }
+  .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted-2); opacity: .8; }
+  .tab .dot.blue { background: var(--blue); }
+  .tab .dot.teal { background: var(--teal); }
+  .tab .dot.gold { background: var(--gold); }
+  .tab .dot.orange { background: var(--orange); }
+  .tab .dot.violet { background: var(--violet); }
+  .tab.is-active .dot { opacity: 1; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 18%, transparent); }
+  .tab:focus-visible, .btn-soft:focus-visible, .link-btn:focus-visible, .brand:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+
+  .main { padding-top: 18px; padding-bottom: 28px; }
+  .js .tab-panel:not(.is-active) { display: none; }
+  .tab-panel { animation: panelIn .22s ease both; }
+  @keyframes panelIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ── 头图 ── */
+  .hero {
+    position: relative; overflow: hidden;
+    margin: 0 0 14px; padding: 24px 26px 22px;
+    border-radius: 22px;
+    color: #f8fafc;
+    background:
+      radial-gradient(680px 260px at 92% -10%, rgba(245, 197, 109, .22), transparent 62%),
+      radial-gradient(520px 300px at -8% 115%, rgba(54, 133, 190, .25), transparent 68%),
+      linear-gradient(135deg, #0b1b2e 0%, #142f4d 52%, #1d4264 100%);
+    box-shadow: 0 18px 46px rgba(10, 25, 45, .24);
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -74px; top: -96px; width: 250px; height: 250px;
+    border: 1px solid rgba(255, 255, 255, .1); border-radius: 50%; pointer-events: none;
+  }
+  .hero-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .1); color: #ffe3ae;
+  }
+  .hero-tag.tag-orange { color: #ffdcb6; background: rgba(251, 146, 60, .18); border-color: rgba(251, 146, 60, .3); }
+  .hero-tag.tag-teal { color: #b7f7ea; background: rgba(45, 212, 191, .16); border-color: rgba(45, 212, 191, .28); }
+  .hero-tag.tag-blue { color: #c7dcff; background: rgba(96, 165, 250, .17); border-color: rgba(147, 197, 253, .3); }
+  .hero-date { color: rgba(255, 255, 255, .64); font-size: 12px; }
+  .hero h1 {
+    margin: 14px 0 0; max-width: 780px;
+    font-size: 25px; line-height: 1.48; font-weight: 750; letter-spacing: .01em;
+    color: #ffffff; text-wrap: pretty;
+  }
+  .hero-sub {
+    margin: 14px 0 0; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .13);
+    color: rgba(255, 255, 255, .72); font-size: 13px; line-height: 1.75;
+  }
+  .hero-sub span { color: #ffd995; font-weight: 700; margin-right: 8px; }
+  .hero-indices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+  .idx {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    padding: 6px 11px; border-radius: 10px;
+    background: rgba(255, 255, 255, .075); border: 1px solid rgba(255, 255, 255, .1);
+    font-size: 12.5px; color: rgba(255, 255, 255, .74);
+    font-variant-numeric: tabular-nums;
+  }
+  .idx-name { color: rgba(255, 255, 255, .67); }
+  .idx b { color: #fff; font-size: 14px; font-weight: 700; }
+  .hero .up { color: #ff9d9d; }
+  .hero .down { color: #6ee7b7; }
+  .hero .flat { color: rgba(255, 255, 255, .7); }
+  .idx .pct { font-weight: 700; margin-left: 1px; }
+
+  /* ── 关键数字 ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi {
+    position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 15px 18px 14px; box-shadow: var(--shadow-sm);
+  }
+  .k-eyebrow { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+  .mini-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .mini-dot.gold { background: var(--gold); }
+  .mini-dot.red { background: var(--up); }
+  .k-value { margin-top: 7px; font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .k-unit { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+  .k-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+  .posbar { margin-top: 9px; }
+  .posbar > span { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .posbar > span b { color: var(--text); font-weight: 700; }
+  .bar { height: 5px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b98b45, #e2b96e); }
+  .sent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+  .sent-grid > div { display: flex; flex-direction: column; gap: 1px; }
+  .sent-grid b { font-size: 21px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .sent-grid span { font-size: 11.5px; color: var(--muted); }
+
+  /* ── 卡片通用 ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 18px 14px; margin: 0 0 13px; box-shadow: var(--shadow-sm);
+    --sec: var(--blue);
+  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .card-head h2 { margin-bottom: 4px; }
+  .card .meta, .card-foot .meta { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .card-foot { display: flex; justify-content: flex-end; margin-top: 9px; }
+  .card h2 { display: flex; align-items: center; gap: 8px; }
+  .card h2::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: var(--sec); flex: 0 0 4px; }
+  .card h2 { margin: 0 0 10px; font-size: 16.5px; line-height: 1.45; font-weight: 750; letter-spacing: .01em; }
+  .card .line { margin: 0 0 7px; font-size: 15px; line-height: 1.76; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+  .card .line:last-child { margin-bottom: 0; }
+  .card .line.op-head { margin-top: 12px; font-weight: 750; color: var(--orange); font-size: 15px; }
+  .card.ops-card { --sec: var(--orange); background: linear-gradient(180deg, var(--surface) 0%, var(--gold-soft) 135%); border-color: var(--line-2); }
+  .card.ops-card .line { font-size: 14.5px; line-height: 1.72; }
+  .card.stock { --sec: var(--teal); }
+  .card.emo-card { --sec: var(--gold); }
+  .card.kline-card { --sec: var(--blue); }
+  .card.wl-card { --sec: var(--teal); }
+  .card.headlines { --sec: var(--blue); }
+  .card.night-teaser { --sec: var(--violet); border-color: var(--line-2); background: linear-gradient(180deg, var(--surface) 0%, var(--violet-soft) 150%); }
+  .note-card { --sec: var(--muted-2); }
+
+  .link-btn {
+    border: 0; background: transparent; color: var(--blue); font-size: 12.5px; font-weight: 700;
+    padding: 2px 0; cursor: pointer; white-space: nowrap;
+  }
+  .link-btn:hover { text-decoration: underline; }
+  .btn-soft {
+    border: 1px solid var(--line-2); background: var(--surface); color: var(--text);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 650; cursor: pointer;
+    box-shadow: var(--shadow-sm); transition: transform .15s ease, border-color .15s ease;
+  }
+  .btn-soft:hover { border-color: var(--muted-2); transform: translateY(-1px); }
+  .overview-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .ops-jump {
+    width: 100%; display: flex; align-items: center; gap: 9px; text-align: left;
+    margin: 0 0 11px; padding: 11px 14px; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--line-2); background: linear-gradient(90deg, var(--gold-soft), var(--surface) 78%);
+    color: var(--text); box-shadow: var(--shadow-sm); font-size: 14px;
+  }
+  .ops-jump:hover { border-color: var(--gold); }
+  .ops-jump-label { font-weight: 750; white-space: nowrap; }
+  .ops-jump-label::before { content: ""; display: inline-block; width: 4px; height: 14px; border-radius: 4px; background: var(--orange); margin-right: 7px; vertical-align: -2px; }
+  .ops-jump-meta { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ops-jump-arrow { margin-left: auto; color: var(--orange); font-weight: 800; font-size: 15px; }
+
+  /* ── 观察池 ── */
+  .wl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .wl-item { padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); min-width: 0; }
+  .wl-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wl-head b { font-size: 14px; font-weight: 750; }
+  .code { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .decision { font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; line-height: 1.7; margin-left: auto; }
+  .decision.is-hold { color: var(--teal); background: var(--teal-soft); }
+  .decision.is-out { color: var(--orange); background: var(--orange-soft); }
+  .wl-num { display: flex; align-items: baseline; gap: 7px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .wl-num b { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .wl-num span { font-size: 12.5px; font-weight: 700; }
+  .wl-sub { margin-top: 2px; color: var(--muted); font-size: 11px; }
+
+  /* ── 要闻 / 一句 ── */
+  .headline-list { list-style: none; margin: 0; padding: 0; counter-reset: hl; }
+  .headline-list li { position: relative; padding: 0 0 10px 24px; margin: 0; font-size: 14px; line-height: 1.68; }
+  .headline-list li:last-child { padding-bottom: 0; }
+  .headline-list li::before {
+    counter-increment: hl; content: counter(hl); position: absolute; left: 0; top: 3px;
+    width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%;
+    background: var(--blue-soft); color: var(--blue); font-size: 10px; font-weight: 750;
+  }
+  .headline-list a { text-decoration: none; font-weight: 550; }
+  .headline-list a:hover { color: var(--blue); }
+  .headline-list .arrow { color: var(--muted-2); font-size: 11px; margin-left: 4px; }
+  .quote {
+    margin: 0 0 13px; padding: 14px 18px 15px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+    border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  }
+  .quote-label { display: block; font-size: 11px; font-weight: 750; color: var(--gold); letter-spacing: .1em; margin-bottom: 4px; }
+  .quote p { margin: 0; font-size: 16px; line-height: 1.7; font-weight: 650; color: var(--text); }
+
+  /* ── 一夜战法摘要 ── */
+  .teaser-note { margin: 0 0 6px; color: var(--muted); font-size: 12.5px; }
+  .teaser-list { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+  .teaser-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .teaser-row:last-child { border-bottom: 0; }
+  .teaser-row .rank { color: var(--violet); font-weight: 800; font-size: 12px; }
+  .teaser-row b { font-size: 14px; }
+  .teaser-row .score { margin-left: auto; color: var(--violet); font-weight: 750; font-variant-numeric: tabular-nums; }
+  .teaser-row .miss { font-size: 11px; color: var(--muted); }
+  .teaser-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); font-size: 11.5px; }
+
+  /* ── 详情页头 ── */
+  .panel-head { margin-bottom: 12px; }
+  .ribbon { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; }
+  .badge { font-size: 12.5px; font-weight: 750; color: #fff; padding: 3px 11px; border-radius: 999px; letter-spacing: .04em; line-height: 1.6; }
+  .badge.m { background: var(--blue); }
+  .badge.m.mid { background: var(--teal); }
+  .badge.e { background: var(--orange); }
+  .badge.n { background: var(--violet); }
+  .when { font-size: 12px; color: var(--muted); }
+  .summary {
+    margin: 0; padding: 13px 16px; border-radius: 13px;
+    background: var(--blue-soft); border-left: 3px solid var(--blue);
+    font-size: 15.5px; font-weight: 650; line-height: 1.72; color: var(--text);
+  }
+  .summary-e { background: var(--orange-soft); border-left-color: var(--orange); }
+
+  /* ── 折叠区（新闻 / 说明） ── */
+  .details-card { padding: 0; --sec: var(--blue); }
+  .details-summary {
+    display: flex; align-items: center; gap: 8px; padding: 14px 18px;
+    cursor: pointer; list-style: none; font-size: 16px; font-weight: 750; color: var(--text);
+    user-select: none;
+  }
+  .details-summary::-webkit-details-marker { display: none; }
+  .details-title { display: inline-flex; align-items: center; gap: 8px; }
+  .details-title::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: var(--sec); }
+  .details-summary .count { font-size: 11px; font-weight: 650; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; line-height: 1.7; }
+  .details-summary .chev { margin-left: auto; font-size: 12px; color: var(--muted); transition: transform .2s ease; }
+  details[open] > .details-summary .chev { transform: rotate(180deg); }
+  .details-body { padding: 0 18px 16px; }
+  .news-card { --sec: var(--blue); }
+  .note-card { --sec: var(--muted-2); }
+  .note-card .details-body { padding-top: 0; }
+  .note-card .line { font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+
+  /* ── 新闻列表 ── */
+  ol.news { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  ol.news li { position: relative; padding: 0 0 12px 27px; margin: 0; }
+  ol.news li:last-child { padding-bottom: 0; }
+  ol.news li::before {
+    counter-increment: n; content: counter(n); position: absolute; left: 0; top: 3px;
+    width: 19px; height: 19px; line-height: 19px; text-align: center;
+    background: var(--blue-soft); color: var(--blue); border-radius: 6px; font-size: 11px; font-weight: 750;
+  }
+  .fact { margin: 0 0 4px; font-size: 14.5px; line-height: 1.72; font-weight: 500; }
+  .src { display: inline-block; font-size: 11.5px; color: var(--blue); text-decoration: none; background: var(--blue-soft); padding: 2px 9px; border-radius: 999px; line-height: 1.6; }
+  .block.evening .src { color: var(--orange); background: var(--orange-soft); }
+  .src.none { color: var(--muted); background: transparent; padding-left: 0; }
+
+  /* ── K 线 ── */
+  .charts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 8px; }
+  .charts-grid figure { margin: 0; min-width: 0; }
+  .charts-grid a { display: block; }
+  .charts-grid img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; background: #fff; aspect-ratio: 1400 / 880; object-fit: contain; }
+  .charts-grid figcaption { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
+
+  /* ── 页面底部 ── */
+  .foot { margin-top: 24px; padding-bottom: 28px; text-align: center; color: var(--muted); font-size: 11.5px; line-height: 1.9; }
+  .foot-links { margin-bottom: 6px; }
+  .foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted-2); padding-bottom: 1px; }
+  .foot a:hover { color: var(--text); }
+
+  /* ── 一夜战法（原有结构，换新皮） ── */
+  .night-hold { scroll-margin-top: 112px; }
+  .night-hold .card { --sec: var(--violet); }
+  .nh-alert { padding: 11px 13px; border-radius: 11px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.72; }
+  .nh-good { background: var(--teal-soft); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent); }
+  .nh-none { background: var(--orange-soft); color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 25%, transparent); }
+  .nh-old { background: var(--violet-soft); color: var(--violet); border: 1px solid color-mix(in srgb, var(--violet) 25%, transparent); }
+  .nh-meta { color: var(--muted); font-size: 12px; margin: 8px 0 4px; line-height: 1.7; }
+  .nh-funnel { font-size: 11.5px; color: var(--muted); margin: 0 0 11px; line-height: 1.75; }
+  .nh-list { margin-top: 9px; }
+  .nh-pick { border: 1px solid var(--line); background: var(--surface-2); border-radius: 13px; padding: 12px 13px; margin: 0 0 9px; }
+  .nh-pick-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+  .nh-pick-head h3 { font-size: 16.5px; margin: 0; line-height: 1.4; font-weight: 750; }
+  .nh-rank { color: var(--violet); font-weight: 800; font-size: 13px; }
+  .nh-code { color: var(--muted); font-size: 11.5px; }
+  .nh-score { margin-left: auto; color: var(--violet); font-weight: 750; font-size: 12.5px; }
+  .nh-metrics { margin: 7px 0 5px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .nh-metrics span { background: var(--violet-soft); color: var(--violet); padding: 1px 8px; border-radius: 999px; font-size: 11.5px; line-height: 1.8; }
+  .nh-line { margin: 5px 0; font-size: 12.5px; line-height: 1.75; color: var(--text); }
+  .nh-exec { margin-top: 7px; padding: 8px 10px; background: var(--blue-soft); border-radius: 8px; color: var(--text); font-size: 12.5px; line-height: 1.7; }
+  .nh-empty { margin: 9px 0; padding: 12px 13px; border: 1px dashed var(--line-2); border-radius: 10px; color: var(--orange); background: var(--orange-soft); font-weight: 650; font-size: 13px; }
+  .nh-near-wrap { margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--line); }
+  .nh-subtitle { font-size: 13px; color: var(--orange); margin: 0 0 8px; }
+  .nh-pick.nh-near { background: var(--orange-soft); border-color: color-mix(in srgb, var(--orange) 20%, var(--line)); }
+  .nh-near .nh-rank, .nh-near .nh-score { color: var(--orange); }
+  .nh-near .nh-metrics span { background: color-mix(in srgb, var(--orange) 10%, var(--surface)); color: var(--orange); }
+  .nh-miss { margin: 5px 0 0; font-size: 12px; line-height: 1.72; color: var(--orange); }
+  .nh-footnote { margin: 12px 0 0; padding-top: 9px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.75; }
+  .nh-method { padding: 0; }
+  .nh-method-body { padding: 0 18px 16px; }
+  .nh-method .nh-core { margin: 0 0 10px; padding: 9px 11px; background: var(--gold-soft); border-left: 3px solid var(--gold); border-radius: 8px; font-size: 13px; line-height: 1.75; }
+  ol.nh-rules { list-style: none; counter-reset: nhr; padding: 0; margin: 0 0 10px; }
+  ol.nh-rules li { position: relative; padding: 0 0 10px 27px; counter-increment: nhr; }
+  ol.nh-rules li::before { content: counter(nhr); position: absolute; left: 0; top: 2px; width: 19px; height: 19px; line-height: 19px; border-radius: 50%; text-align: center; background: var(--violet-soft); color: var(--violet); font-weight: 750; font-size: 11px; }
+  .nh-rule-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; font-weight: 700; font-size: 13px; }
+  .nh-rule-head code { font-family: inherit; font-weight: 500; font-size: 11px; padding: 1px 6px; color: var(--violet); background: var(--violet-soft); border-radius: 5px; line-height: 1.7; }
+  ol.nh-rules p { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .nh-note { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+
+  @media (max-width: 760px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .topbar-inner { padding-top: 9px; padding-bottom: 8px; }
+    .brand-mark { width: 31px; height: 31px; flex-basis: 31px; font-size: 15px; border-radius: 9px; }
+    .brand-name { font-size: 16px; }
+    .brand-date { font-size: 11px; }
+    .top-meta { font-size: 11px; }
+    .hide-sm { display: none; }
+    .tabs { margin-top: 7px; }
+    .tab { padding: 5px 11px; font-size: 12.5px; }
+    .main { padding-top: 13px; }
+    .hero { padding: 19px 17px 17px; border-radius: 18px; margin-bottom: 11px; }
+    .hero h1 { font-size: 20px; line-height: 1.52; margin-top: 11px; }
+    .hero-sub { font-size: 12.5px; margin-top: 11px; }
+    .hero-indices { margin-top: 13px; gap: 6px; }
+    .idx { padding: 5px 9px; font-size: 11.5px; }
+    .idx b { font-size: 13px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 11px; }
+    .kpi { padding: 12px 13px 11px; border-radius: 14px; }
+    .k-value { font-size: 21px; }
+    .sent-grid b { font-size: 18px; }
+    .sent-grid span { font-size: 10.5px; }
+    .k-meta { font-size: 11px; gap: 3px 8px; }
+    .card { padding: 14px 14px 12px; border-radius: 14px; margin-bottom: 10px; }
+    .card-head { flex-wrap: wrap; gap: 3px 8px; }
+    .card h2 { font-size: 15.5px; }
+    .card .line { font-size: 14px; line-height: 1.72; }
+    .card.ops-card .line { font-size: 13.5px; line-height: 1.7; }
+    .card .meta { font-size: 10.5px; }
+    .wl-grid { grid-template-columns: 1fr; gap: 6px; }
+    .wl-item { padding: 9px 10px; }
+    .headline-list li { font-size: 13px; }
+    .quote { padding: 12px 14px 13px; }
+    .quote p { font-size: 15px; }
+    .details-summary { padding: 13px 14px; font-size: 15px; }
+    .details-body { padding: 0 14px 14px; }
+    .charts-grid { display: flex; overflow-x: auto; gap: 9px; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .charts-grid::-webkit-scrollbar { display: none; }
+    .charts-grid figure { flex: 0 0 82%; scroll-snap-align: start; }
+    .foot { margin-top: 18px; padding-bottom: 22px; }
+    .overview-links { gap: 6px; }
+    .btn-soft { padding: 7px 12px; font-size: 12.5px; }
+    .nh-pick { padding: 10px 11px; }
+    .nh-pick-head h3 { font-size: 15px; }
+    .nh-line { font-size: 12px; }
+    .nh-exec { font-size: 12px; }
+  }
+  @media (max-width: 370px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 18.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    .js .tab-panel:not(.is-active) { display: block; }
+    .topbar { position: static; }
+    .tabs, .overview-links { display: none; }
+    body { background: #fff; }
   }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <h1>每日简报 · 2026-12-29</h1>
-    <div class="meta">最后更新：2026/12/29 18:27:45 · 每天 08:00 / 14:40（战法）/ 20:00 更新</div>
-  </header>
-  <div class="block midday">
-  <div class="ribbon"><span class="badge m mid">午后</span><span class="when">14:40 更新</span></div>
-  <p class="summary">14:40:12 盘面刷新——上证 3562.71（+0.25%），深成 10301.47（+0.26%），创业板 2193.61（-0.04%）。</p>
-  <section class="card"><h2>A股·午后快照</h2><p class="line">上证 3562.71 +0.25%｜深成 10301.47 +0.26%｜创业板 2193.61 -0.04%</p><p class="line">取样 14:40:12；沪市成交额 4840 亿｜深市成交额 5832 亿</p><p class="line">上证日内 3547.26–3568.85｜深成 10236.56–10388.24｜创业板 2181.91–2229.39</p><p class="line">（本块已替代早间 08:00 的旧盘中快照；新闻、公告和早间原始分析保留在原始文件中）</p></section><section class="card stock"><h2>自选股·精测电子</h2><p class="line">300567</p><p class="line">午后 112.22（-0.17%）｜日内 112.16–117.00｜均价 114.41｜换手 3.88%｜量比 0.79</p><p class="line">成交额 10.07 亿｜振幅 4.31%｜流通市值 254.8 亿</p></section><section class="card stock"><h2>观察池·3只</h2><p class="line">午后最新价（stop 沿用原设置）</p><p class="line">1) 688308 欧科亿｜49.34（+0.63%）｜stop 44.72 未破</p><p class="line">2) 603906 龙蟠科技｜15.31（-3.95%）｜stop 14.16 未破</p><p class="line">3) 301261 恒工精密｜91.78（+0.56%）｜stop 80.28 未破</p></section><section class="card"><h2>模拟账户·只读快照</h2><p class="line">持仓 603123 翠微股份｜22000 股｜成本 9.093｜现价 8.87｜浮动 -2.45%</p><p class="line">持仓 301261 恒工精密｜2200 股｜成本 91.737｜现价 91.78｜浮动 +0.05%</p><p class="line">持仓 688308 欧科亿｜4000 股｜成本 49.466｜现价 49.34｜浮动 -0.25%</p><p class="line">现金 41.71 万｜持仓 3 只｜持仓市值 594416 元｜总资产 1011556 元</p><p class="line">（账户口径以主会话维护的 portfolio.json 为只读输入；未计未列示费用）</p></section><section class="card note"><h2>说明</h2><p class="line">本文件由 14:40 自动刷新脚本生成，盘面取数时间 14:40:12；原始早间简报保存在同目录 2026-12-29-简报.txt。</p><p class="line">新闻与公告内容请回看原始早间简报或 20:00 收盘版；最新一夜持股战法清单见网页底部。数据来自腾讯行情，仅供参考，不构成投资建议。</p></section>
-</div>
-  
-  <section class="night-hold" id="night-hold">
+<body id="top">
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-mark">简</span>
+        <span class="brand-text"><span class="brand-name">每日简报</span><span class="brand-date">2026-12-29 · 周二</span></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span>更新 18:43</span><span class="hide-sm"> · 100万模拟盘</span></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="页面导航"><button type="button" class="tab is-active" role="tab" data-tab="overview" aria-selected="true" aria-controls="panel-overview"><span class="dot "></span>速览</button><button type="button" class="tab" role="tab" data-tab="ops" aria-selected="false" aria-controls="panel-ops"><span class="dot gold"></span>操作</button><button type="button" class="tab" role="tab" data-tab="brief" aria-selected="false" aria-controls="panel-brief"><span class="dot teal"></span>午后</button><button type="button" class="tab" role="tab" data-tab="night" aria-selected="false" aria-controls="panel-night"><span class="dot violet"></span>一夜战法</button></nav>
+  </div>
+</header>
+<main class="wrap main">
+<section class="tab-panel is-active" data-panel="overview" id="panel-overview" role="tabpanel">
+  <section class="hero">
+    <div class="hero-kicker"><span class="hero-tag tag-teal">午后快照</span><span class="hero-date">2026-12-29 · 周二 · 100万模拟盘</span></div>
+    <h1>14:40:12 盘面刷新——上证 3562.71（+0.25%），深成 10301.47（+0.26%），创业板 2193.61（-0.04%）。</h1>
+    
+    <div class="hero-indices"><span class="idx"><span class="idx-name">上证</span><b>3562.71</b><span class="pct up">+0.25%</span></span><span class="idx"><span class="idx-name">深成</span><b>10301.47</b><span class="pct up">+0.26%</span></span><span class="idx"><span class="idx-name">创业板</span><b>2193.61</b><span class="pct down">-0.04%</span></span></div>
+  </section>
+  <div class="kpi-grid"><section class="kpi kpi-account">
+  <div class="k-eyebrow"><span class="mini-dot gold"></span>模拟账户</div>
+  <div class="k-value">101.16<span class="k-unit">万元</span></div>
+  <div class="k-meta">
+    <span>现金 41.71 万</span>
+    <span>持仓 3 只</span>
+  </div>
+  <div class="posbar"><span>总仓位 <b>58.8%</b></span><div class="bar"><i style="width:58.8%"></i></div></div>
+</section><section class="kpi kpi-sentiment">
+  <div class="k-eyebrow"><span class="mini-dot red"></span>早盘情绪</div>
+  <div class="sent-grid">
+    <div><b>46</b><span>涨停 / 家</span></div>
+    <div><b>84%</b><span>封板率</span></div>
+    <div><b>4 板</b><span>最高连板</span></div>
+  </div>
+  <div class="k-meta"><span>炸板/打开 9 家</span><span>仅作情绪观察</span></div>
+</section></div>
+  <button type="button" class="ops-jump" data-tab="ops"><span class="ops-jump-label">今日操作清单</span><span class="ops-jump-meta">早盘版 · 盘中未更新</span><span class="ops-jump-arrow">→</span></button>
+  <section class="card wl-card">
+  <div class="card-head"><h2>观察池 · 3 只</h2><span class="meta">2026-12-29 复核</span></div>
+  <div class="wl-grid"><div class="wl-item">
+    <div class="wl-head"><b>欧科亿</b><span class="code">688308</span><span class="decision is-hold">留</span></div>
+    <div class="wl-num"><b>50.18</b><span class="down">-1.67%</span></div>
+    <div class="wl-sub">入选以来 · 止损 44.72</div>
+  </div><div class="wl-item">
+    <div class="wl-head"><b>龙蟠科技</b><span class="code">603906</span><span class="decision is-hold">留</span></div>
+    <div class="wl-num"><b>15.33</b><span class="down">-5.14%</span></div>
+    <div class="wl-sub">入选以来 · 止损 14.16</div>
+  </div><div class="wl-item">
+    <div class="wl-head"><b>恒工精密</b><span class="code">301261</span><span class="decision is-hold">留</span></div>
+    <div class="wl-num"><b>93.05</b><span class="down">-1.08%</span></div>
+    <div class="wl-sub">入选以来 · 止损 80.28</div>
+  </div></div>
+  <div class="card-foot"><button type="button" class="link-btn" data-tab="brief">查看观察池 →</button></div>
+</section>
+  <section class="card night-teaser">
+  <div class="card-head"><h2>一夜战法 · 纸上跟踪</h2><span class="meta">2026-12-29 15:00 · 盘后复盘</span></div>
+  <p class="teaser-note">评分候选 3 只（八步全过 0 只）· 排序：差项少→综合分高</p>
+  <div class="teaser-list"><div class="teaser-row"><span class="rank">#1</span><b>南天信息</b><span class="code">000948</span><span class="score">50.02 分</span><span class="miss">差3项</span></div><div class="teaser-row"><span class="rank">#2</span><b>嘉立创</b><span class="code">001232</span><span class="score">34.42 分</span><span class="miss">差3项</span></div><div class="teaser-row"><span class="rank">#3</span><b>共进股份</b><span class="code">603118</span><span class="score">33.17 分</span><span class="miss">差4项</span></div></div>
+  <div class="teaser-foot"><span>仅记录，不推荐买入；3只由你自己挑</span><button type="button" class="link-btn" data-tab="night">查看战法详情 →</button></div>
+</section>
+  <section class="card headlines">
+  <div class="card-head"><h2>今日要闻</h2><span class="meta">早间版</span></div>
+  <ol class="headline-list"><li><a href="https://m.gmw.cn/2026-12/29/content_1304599127.htm" target="_blank" rel="noreferrer">美国 12-28 对古巴发动精确打击，古巴宣布与美国断绝外交关系<span class="arrow">↗</span></a></li><li><a href="https://www.news.cn/20261229/3134260ef7f4485e83ade52386c4acd3/c.html" target="_blank" rel="noreferrer">联合国安理会 12-29 就古巴局势举行紧急会议<span class="arrow">↗</span></a></li><li><a href="https://www.sohu.com/a/1121160868_362042" target="_blank" rel="noreferrer">央行 12-29 开展 2000 亿元逆回购操作<span class="arrow">↗</span></a></li></ol>
+</section>
+  <section class="quote"><span class="quote-label">今日一句</span><p>反弹靠的是量，不是情绪——量没回来，涨一天也是下跌中继。</p></section>
+  <div class="overview-links">
+    <button type="button" class="btn-soft" data-tab="brief">看午后快照全文 →</button>
+    
+    <button type="button" class="btn-soft" data-tab="night">看一夜战法 →</button>
+  </div>
+</section>
+<section class="tab-panel" data-panel="ops" id="panel-ops" role="tabpanel">
+  <section class="card ops-card">
+  <div class="card-head"><h2>今日操作清单</h2><span class="meta">来自早盘版 · 盘中未更新</span></div>
+  <p class="line">2026-12-29（补发）（100 万模拟盘）</p><p class="line">账户：现金 41.7 万｜持仓 3 只（总仓位 59.1%）｜总资产 102.0 万</p><p class="line op-head">① 今日买入（0 只）</p><p class="line">结论：不新开仓。当前 3 只合计市值 60.3 万，已超过合计 40 万的情绪仓上限，</p><p class="line">先减仓、不加仓。</p><p class="line">理由：情绪在修复（午盘涨停 46 家、封板率 84%），但仓位已超限；</p><p class="line">早盘已过，也没必要去追高。</p><p class="line">今日不买，所以不设买点；若后续腾出仓位，明日再按新清单判断（不沿用今日）。</p><p class="line">明日首选（若仓位降到位）：688308 欧科亿——工业母机/数控刀具，站上三线、</p><p class="line">量能 1.10 倍，今日 +2.35% 领涨三个观察票。</p><p class="line">明日盯：12-30 北交所九目化学、沪市主板保伦股份申购；12-31 中国 12 月官方 PMI、</p><p class="line">美联储 12 月会议纪要。</p><p class="line op-head">② 持仓处理（3 只均为 12-28 买入，今天起可卖）</p><p class="line">翠微股份 603123｜22000 股｜成本 9.093｜现价 8.97｜浮亏 -1.4%（约 -2706 元）</p><p class="line">→ 涨到 10.00（+10%）减半或卖；跌到 8.55（-6%）止损；不触发就持有</p><p class="line">（题材驱动——数字货币概念，没业绩支撑，新手别碰）</p><p class="line">恒工精密 301261｜2200 股｜成本 91.737｜现价 93.11｜浮盈 +1.5%（约 +3021 元）</p><p class="line">→ 涨到 100.91（+10%）减半或卖；跌到 86.23（-6%）止损；不触发就持有</p><p class="line">欧科亿 688308｜4000 股｜成本 49.466｜现价 50.26｜浮盈 +1.6%（约 +3176 元）</p><p class="line">→ 涨到 54.41（+10%）减半或卖；跌到 46.50（-6%）止损；不触发就持有</p><p class="line op-head">③ 收盘前检查</p><p class="line">· 三只持仓是否触及止损/目标；翠微股份 8.55 最近，优先盯它</p><p class="line">· T+1 提醒：12-28 买入的三只今天已可卖；今天不新买，不存在新的 T+1 限制</p><p class="line">· 仓位超限：若到收盘仍 3 只满配，明日优先卖出浮亏或跌破 MA5 的那只</p><p class="line">纪律：单只 ≤20 万、合计 ≤40 万；不补仓；连续 2 次止损停手 1 周</p><p class="line">（模拟盘操作参考，不构成投资建议）</p>
+</section>
+</section>
+<section class="tab-panel" data-panel="brief" id="panel-brief" role="tabpanel">
+  <div class="panel-head">
+    <div class="ribbon"><span class="badge m mid">午后</span><span class="when">14:40 更新</span></div>
+    <p class="summary">14:40:12 盘面刷新——上证 3562.71（+0.25%），深成 10301.47（+0.26%），创业板 2193.61（-0.04%）。</p>
+  </div>
+  <section class="card sec-card"><h2>A股·午后快照</h2><p class="line">上证 3562.71 +0.25%｜深成 10301.47 +0.26%｜创业板 2193.61 -0.04%</p><p class="line">取样 14:40:12；沪市成交额 4840 亿｜深市成交额 5832 亿</p><p class="line">上证日内 3547.26–3568.85｜深成 10236.56–10388.24｜创业板 2181.91–2229.39</p><p class="line">（本块已替代早间 08:00 的旧盘中快照；新闻、公告和早间原始分析保留在原始文件中）</p></section><section class="card sec-card stock"><h2>自选股·精测电子</h2><p class="line">300567</p><p class="line">午后 112.22（-0.17%）｜日内 112.16–117.00｜均价 114.41｜换手 3.88%｜量比 0.79</p><p class="line">成交额 10.07 亿｜振幅 4.31%｜流通市值 254.8 亿</p></section><section class="card sec-card stock"><h2>观察池·3只</h2><p class="line">午后最新价（stop 沿用原设置）</p><p class="line">1) 688308 欧科亿｜49.34（+0.63%）｜stop 44.72 未破</p><p class="line">2) 603906 龙蟠科技｜15.31（-3.95%）｜stop 14.16 未破</p><p class="line">3) 301261 恒工精密｜91.78（+0.56%）｜stop 80.28 未破</p></section><section class="card sec-card"><h2>模拟账户·只读快照</h2><p class="line">持仓 603123 翠微股份｜22000 股｜成本 9.093｜现价 8.87｜浮动 -2.45%</p><p class="line">持仓 301261 恒工精密｜2200 股｜成本 91.737｜现价 91.78｜浮动 +0.05%</p><p class="line">持仓 688308 欧科亿｜4000 股｜成本 49.466｜现价 49.34｜浮动 -0.25%</p><p class="line">现金 41.71 万｜持仓 3 只｜持仓市值 594416 元｜总资产 1011556 元</p><p class="line">（账户口径以主会话维护的 portfolio.json 为只读输入；未计未列示费用）</p></section><details class="card details-card note-card"><summary class="details-summary"><span class="details-title">说明与数据来源</span><span class="chev">▾</span></summary><div class="details-body"><p class="line">本文件由 14:40 自动刷新脚本生成，盘面取数时间 14:40:12；原始早间简报保存在同目录 2026-12-29-简报.txt。</p><p class="line">新闻与公告内容请回看原始早间简报或 20:00 收盘版；最新一夜持股战法清单见网页底部。数据来自腾讯行情，仅供参考，不构成投资建议。</p></div></details>
+</section>
+
+<section class="tab-panel" data-panel="night" id="panel-night" role="tabpanel"><section class="night-hold" id="night-hold">
   <div class="ribbon"><span class="badge n">战法</span><span class="when">盘后复盘</span></div>
   <div class="card nh-result">
     <h2>一夜持股战法 · 纸上跟踪（每日最多3只）</h2>
@@ -242,16 +604,70 @@
     
     <p class="nh-footnote">战法只是一套高风险隔夜短线规则；账户仓位纪律仍优先：观察池仓单只≤20万元、合计≤60万元；一夜战法单独≤20万元、总仓位≤80万元；不补仓、不加杠杆。仅供参考，不构成投资建议。</p>
   </div>
-  <div class="card nh-method">
-    <h2>视频方法原意与程序量化口径</h2>
-    <p class="nh-meta">执行时间：交易日 <b>14:40</b>（原视频说14:30左右；按你的设置后移10分钟，其余规则不变）。</p>
-    <p class="nh-core">核心纪律：不管盈利还是小幅亏损，第二天早盘尽量择机离场；千万不要恋战，不要贪心拿长线。</p>
-    <p class="nh-note"><b>选股规则（2026-12-29 起·方案A）：</b>2026-12-29（用户选方案A）：第1–4步为硬条件，全部满足才进入评分；第5–8步各0–100分，综合分=四项均分。展示排序：先按未达标项数量从少到多，再按综合分从高到低，每天展示前1–3只「评分候选」；每只保留综合分和未达标原因。八步全过的仍标「八步全过」（原版严格信号）。评分候选不是必买建议。此前「八步全过才推」的版本6个交易日均为0只。</p>
-    <ol class="nh-rules"><li><div class="nh-rule-head"><span>1. 筛选涨幅</span><code>交易日14:40执行；仅沪深主板；当日涨幅 3%～5%</code></div><p>下午14:30左右看涨幅榜，只挑主板个股，涨幅卡在3%到5%之间；极端行情可略微放宽，但不超过5%。</p></li><li><div class="nh-rule-head"><span>2. 筛选量比</span><code>量比 ≥ 1.0</code></div><p>把自选股按量比排序，删掉量比低于1的标的。</p></li><li><div class="nh-rule-head"><span>3. 筛选换手率</span><code>换手率 5%～10%</code></div><p>删掉换手率低于5%、高于10%的股票。</p></li><li><div class="nh-rule-head"><span>4. 筛选流通市值</span><code>流通市值 50亿～200亿元</code></div><p>只留流通市值50亿到200亿的股票。</p></li><li><div class="nh-rule-head"><span>5. 筛选成交量</span><code>前5个交易日量能：最大/最小≤2.2，后两日均量≥前两日均量×1.10，4次变化至少2次放量</code></div><p>只保留成交量温和放量、阶梯式抬升、持续放大的个股；忽大忽小、杂乱无章的直接淘汰。</p></li><li><div class="nh-rule-head"><span>6. 看K线和均线形态</span><code>MA5&gt;MA10&gt;MA20，三条均线都高于3个交易日前，均线间距扩大，现价≥前60日高点×0.97</code></div><p>优选均线多头向上发散的形态，走势顺畅、上方压力小；长期站在重要均线下方的直接不看。</p></li><li><div class="nh-rule-head"><span>7. 筛选分时图</span><code>10:00后至少80%的分钟收在均价线上方（允许-0.3%误差），最差别低于均价线0.5%，现价≥均价且强于上证指数</code></div><p>全程股价稳定运行在分时均价线上方，整体走势强于大盘。</p></li><li><div class="nh-rule-head"><span>8. 找准尾盘入场时机</span><code>14:40扫描：13:30后创日内高点；随后最低价回到均价线上方0%～1%以内且未有效跌破；现价高于均价0%～2%</code></div><p>下午两点半前后，个股创出日内新高后回踩分时均价线，并且稳稳撑住不跌破。</p></li></ol>
-    <p class="nh-note">视频只给方法方向，没有给出“温和放量/向上发散/回踩”等词的数值门槛。程序采用上述固定的量化口径（参数已公开），属于对方法的规则化复现，并非原作者或原视频的实盘业绩证明。未做收益保证。执行时间按用户设置调整为交易日14:40（原视频说14:30左右）。2026-12-29 起按用户选择的方案A：前4步硬筛＋后4步评分，每日展示前1–3只评分候选（保留八步全过标记）；2026-12-29 晚用户确认：排序改为未达标项少者优先，同项数再按综合分高者优先。</p>
-  </div>
-</section>
-  <div class="foot">数据来源：腾讯行情、国家统计局、新华社等 · 仅供参考，不构成投资建议</div>
-</div>
+  <details class="card details-card nh-method">
+    <summary class="details-summary"><span class="details-title">视频方法原意与程序量化口径</span><span class="chev">▾</span></summary>
+    <div class="nh-method-body">
+      <p class="nh-meta">执行时间：交易日 <b>14:40</b>（原视频说14:30左右；按你的设置后移10分钟，其余规则不变）。</p>
+      <p class="nh-core">核心纪律：不管盈利还是小幅亏损，第二天早盘尽量择机离场；千万不要恋战，不要贪心拿长线。</p>
+      <p class="nh-note"><b>选股规则（2026-12-29 起·方案A）：</b>2026-12-29（用户选方案A）：第1–4步为硬条件，全部满足才进入评分；第5–8步各0–100分，综合分=四项均分。展示排序：先按未达标项数量从少到多，再按综合分从高到低，每天展示前1–3只「评分候选」；每只保留综合分和未达标原因。八步全过的仍标「八步全过」（原版严格信号）。评分候选不是必买建议。此前「八步全过才推」的版本6个交易日均为0只。</p>
+      <ol class="nh-rules"><li><div class="nh-rule-head"><span>1. 筛选涨幅</span><code>交易日14:40执行；仅沪深主板；当日涨幅 3%～5%</code></div><p>下午14:30左右看涨幅榜，只挑主板个股，涨幅卡在3%到5%之间；极端行情可略微放宽，但不超过5%。</p></li><li><div class="nh-rule-head"><span>2. 筛选量比</span><code>量比 ≥ 1.0</code></div><p>把自选股按量比排序，删掉量比低于1的标的。</p></li><li><div class="nh-rule-head"><span>3. 筛选换手率</span><code>换手率 5%～10%</code></div><p>删掉换手率低于5%、高于10%的股票。</p></li><li><div class="nh-rule-head"><span>4. 筛选流通市值</span><code>流通市值 50亿～200亿元</code></div><p>只留流通市值50亿到200亿的股票。</p></li><li><div class="nh-rule-head"><span>5. 筛选成交量</span><code>前5个交易日量能：最大/最小≤2.2，后两日均量≥前两日均量×1.10，4次变化至少2次放量</code></div><p>只保留成交量温和放量、阶梯式抬升、持续放大的个股；忽大忽小、杂乱无章的直接淘汰。</p></li><li><div class="nh-rule-head"><span>6. 看K线和均线形态</span><code>MA5&gt;MA10&gt;MA20，三条均线都高于3个交易日前，均线间距扩大，现价≥前60日高点×0.97</code></div><p>优选均线多头向上发散的形态，走势顺畅、上方压力小；长期站在重要均线下方的直接不看。</p></li><li><div class="nh-rule-head"><span>7. 筛选分时图</span><code>10:00后至少80%的分钟收在均价线上方（允许-0.3%误差），最差别低于均价线0.5%，现价≥均价且强于上证指数</code></div><p>全程股价稳定运行在分时均价线上方，整体走势强于大盘。</p></li><li><div class="nh-rule-head"><span>8. 找准尾盘入场时机</span><code>14:40扫描：13:30后创日内高点；随后最低价回到均价线上方0%～1%以内且未有效跌破；现价高于均价0%～2%</code></div><p>下午两点半前后，个股创出日内新高后回踩分时均价线，并且稳稳撑住不跌破。</p></li></ol>
+      <p class="nh-note">视频只给方法方向，没有给出“温和放量/向上发散/回踩”等词的数值门槛。程序采用上述固定的量化口径（参数已公开），属于对方法的规则化复现，并非原作者或原视频的实盘业绩证明。未做收益保证。执行时间按用户设置调整为交易日14:40（原视频说14:30左右）。2026-12-29 起按用户选择的方案A：前4步硬筛＋后4步评分，每日展示前1–3只评分候选（保留八步全过标记）；2026-12-29 晚用户确认：排序改为未达标项少者优先，同项数再按综合分高者优先。</p>
+    </div>
+  </details>
+</section></section>
+</main>
+<footer class="wrap foot">
+  <div class="foot-links"><a href="#top">回到顶部 ↑</a></div>
+  <div>数据来源：腾讯行情、同花顺金融数据 API（情绪线）及公开信息</div>
+  <div>仅供参考，不构成投资建议 · 股市有风险，决策请自担</div>
+</footer>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  function hasTab(name) {
+    return panels.some(function (p) { return p.getAttribute('data-panel') === name; });
+  }
+  function activate(name, opts) {
+    if (!hasTab(name)) name = 'overview';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-panel') === name;
+      p.classList.toggle('is-active', on);
+    });
+    if (opts && opts.scrollTop) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+  var hash = location.hash || '';
+  var initial = 'overview';
+  if (hash === '#night-hold' || hash === '#night' || hash === '#panel-night') initial = 'night';
+  else if (hash === '#ops' || hash === '#panel-ops') initial = 'ops';
+  else if (hash === '#evening' || hash === '#panel-evening') initial = 'evening';
+  else if (hash === '#brief' || hash === '#panel-brief' || hash === '#morning') initial = 'brief';
+  activate(initial, null);
+  if (hash === '#night-hold') {
+    requestAnimationFrame(function () {
+      var el = document.getElementById('night-hold');
+      if (el) el.scrollIntoView({ block: 'start' });
+    });
+  }
+  triggers.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var name = t.getAttribute('data-tab');
+      if (!name) return;
+      activate(name, { scrollTop: true });
+      if (location.hash) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
